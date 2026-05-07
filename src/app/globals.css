@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bone: #F5F1EA;
+  --color-paper: #FAF7F1;
+  --color-ink: #1C1B18;
+  --color-graphite: #3A3833;
+  --color-stone: #8A847A;
+  --color-hairline: #E4DED3;
+  --color-brass: #B8864A;
+  --color-brass-deep: #8E6634;
+  --color-terracotta: #B05A3C;
+  --color-success: #4F6F52;
+  --color-error: #8C3A2F;
+
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-inter-tight);
+
+  --spacing-section-y: 8rem;
+  --spacing-section-y-sm: 4rem;
+  --spacing-gutter: 1.5rem;
+  --spacing-gutter-lg: 3rem;
+
+  --container-shell: 1440px;
+  --container-frame: 1200px;
+  --container-prose: 760px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-hover: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root {
+  --color-bone: #F5F1EA;
+  --color-paper: #FAF7F1;
+  --color-ink: #1C1B18;
+  --color-graphite: #3A3833;
+  --color-stone: #8A847A;
+  --color-hairline: #E4DED3;
+  --color-brass: #B8864A;
+  --color-brass-deep: #8E6634;
+  --color-terracotta: #B05A3C;
+  --color-success: #4F6F52;
+  --color-error: #8C3A2F;
+}
+
+body {
+  background-color: var(--color-bone);
+  color: var(--color-ink);
+  font-family: var(--font-body), sans-serif;
+}
+
+/* Grain texture overlay - non-negotiable per spec */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus states */
+*:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 2px;
+}
+
+/* Eyebrow utility */
+.eyebrow {
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .eyebrow {
+    font-size: 11px;
+  }
+}
+
+/* Display font settings */
+.font-display {
+  font-variation-settings: "opsz" 144, "SOFT" 50;
+}
+
+/* Tabular nums for stats */
+.tabular-nums {
+  font-feature-settings: "tnum" 1;
+}
