@@ -30,7 +30,7 @@ const services = [
       "A great bathroom renovation balances function, durability, and the kind of finish quality you feel every time you step in. We specialize in showers, tile work, vanities, plumbing, and accessibility features — all done right the first time.",
       "From a simple refresh to a full gut-and-rebuild, we bring the same care and precision to every bathroom we touch.",
     ],
-    image: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1920&q=80",
+    image: "/photos/bath-marble-shower.jpg",
     href: "/services/bathrooms",
   },
   {
@@ -40,7 +40,7 @@ const services = [
       "Room additions, basement finishing, deck construction, siding, windows, doors — if it's part of your home, we build it. Our interior and exterior remodeling services cover the full scope of what homeowners actually need.",
       "We bring the same attention to detail to a deck build as we do to a kitchen island. Every project gets a dedicated plan, clear communication, and craftsmanship that holds up for decades.",
     ],
-    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80",
+    image: "/photos/attic-finished.jpg",
     href: "/services/remodeling",
   },
 ];
@@ -57,11 +57,11 @@ export default function ServicesPage() {
           viewport={{ once: true }}
           className="mx-auto max-w-3xl text-center"
         >
-          <SectionEyebrow>Services</SectionEyebrow>
+          <SectionEyebrow light center>Services</SectionEyebrow>
           <h1 className="mt-4 font-display text-5xl md:text-7xl tracking-tight">
             Build it once. Build it right.
           </h1>
-          <p className="mt-6 max-w-xl mx-auto font-body text-lg text-stone">
+          <p className="mt-6 max-w-xl mx-auto font-body text-lg text-bone/80">
             Kitchen remodels, bathroom renovations, and interior &amp; exterior
             remodeling throughout central Massachusetts — all from the team at{" "}
             <em className="font-display italic">Imagine</em>.

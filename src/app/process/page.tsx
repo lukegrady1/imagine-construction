@@ -20,8 +20,8 @@ const steps = [
     number: "01",
     name: "Consultation",
     image:
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80",
-    imageAlt: "Homeowner and contractor discussing plans at a kitchen table",
+      "/photos/bath-marble-before.jpg",
+    imageAlt: "Existing bathroom reviewed during a free in-home consultation",
     paragraphs: [
       "Everything starts with a conversation. We come to you — no office visit, no sales pitch. Just a 60- to 90-minute walkthrough of the space you want to change, a lot of listening, and a few honest answers about what's realistic for your budget and timeline.",
       "This meeting is free, no strings attached. If we're the right fit, we'll schedule a design session. If not, we'll tell you that too — and point you toward someone who can help.",
@@ -42,8 +42,8 @@ const steps = [
     number: "02",
     name: "Design",
     image:
-      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80",
-    imageAlt: "Architectural plans and material samples spread on a table",
+      "/photos/hex-tile-detail.jpg",
+    imageAlt: "Marble hex tile and matte black drain chosen during design",
     paragraphs: [
       "This is where your ideas start becoming a plan. We take precise measurements, explore layout options, and bring material samples directly to your home so you can see how that tile or countertop actually looks in your light, in your space.",
       "We don't farm design out. The same person who will manage your build is the one refining your layout — so nothing gets lost in translation between the drawing and the job site.",
@@ -63,8 +63,8 @@ const steps = [
     number: "03",
     name: "Proposal",
     image:
-      "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80",
-    imageAlt: "Contract documents and a pen on a clean desk",
+      "/photos/framing.jpg",
+    imageAlt: "New framing for a reconfigured bathroom layout",
     paragraphs: [
       "No surprises. You'll receive a written proposal with a fixed scope and a fixed price. Every line item is spelled out — labor, materials, permits, disposal. If it's not in the contract, you won't be billed for it.",
       "We build in a contingency allowance for the unknowns that hide behind old walls (they always do), and we'll explain exactly how that works before you sign anything.",
@@ -85,8 +85,8 @@ const steps = [
     number: "04",
     name: "Build",
     image:
-      "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80",
-    imageAlt: "Skilled carpenter installing custom cabinetry",
+      "/photos/shower-tile-progress.jpg",
+    imageAlt: "Waterproofing membrane going up in a shower under construction",
     paragraphs: [
       "This is what we're here for. From demo day to the final coat of paint, our crew is on site doing the work — not subbing it out to strangers. You'll know every face on the job.",
       "We clean up at the end of every single day. Your home is still your home, and we treat it that way. Dust barriers go up before demo starts, drop cloths stay down, and the dumpster stays organized.",
@@ -107,8 +107,8 @@ const steps = [
     number: "05",
     name: "Walkthrough",
     image:
-      "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80",
-    imageAlt: "Beautifully finished modern bathroom renovation",
+      "/photos/bath-led-shower.jpg",
+    imageAlt: "Finished shower with lit niche, glass door, and rainfall heads",
     paragraphs: [
       "When the work is done, we walk every inch of it with you. Bring your reading glasses and your pickiest eye — we want you to find anything that isn't perfect, because we want to fix it before we call it finished.",
       "Every item goes on a written punch list. We complete it, you re-inspect, and only then do we consider the project closed. After that, we check back in at 30 days and again at 90 days to make sure everything is holding up the way it should.",
@@ -182,7 +182,7 @@ function FAQItem({ faq, index }: { faq: (typeof faqs)[0]; index: number }) {
           {faq.q}
         </span>
         <span
-          className="flex h-8 w-8 shrink-0 items-center justify-center text-brass transition-transform duration-300"
+          className="flex h-8 w-8 shrink-0 items-center justify-center text-brass-deep transition-transform duration-300"
           style={{ transform: open ? "rotate(45deg)" : "rotate(0deg)" }}
           aria-hidden="true"
         >
@@ -264,7 +264,7 @@ export default function ProcessPage() {
                 {/* Text column */}
                 <div className="flex-1">
                   <motion.span
-                    className="block font-display text-brass leading-none"
+                    className="block font-display text-brass-deep leading-none"
                     style={{ fontSize: "120px" }}
                     initial="hidden"
                     whileInView="visible"
@@ -308,7 +308,7 @@ export default function ProcessPage() {
                     custom={3}
                   >
                     <div>
-                      <h3 className="font-display text-sm font-semibold uppercase tracking-widest text-brass">
+                      <h3 className="font-display text-sm font-semibold uppercase tracking-widest text-brass-deep">
                         What you&rsquo;ll do
                       </h3>
                       <ul className="mt-3 space-y-2">
@@ -324,7 +324,7 @@ export default function ProcessPage() {
                       </ul>
                     </div>
                     <div>
-                      <h3 className="font-display text-sm font-semibold uppercase tracking-widest text-brass">
+                      <h3 className="font-display text-sm font-semibold uppercase tracking-widest text-brass-deep">
                         What we&rsquo;ll do
                       </h3>
                       <ul className="mt-3 space-y-2">

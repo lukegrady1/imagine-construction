@@ -54,7 +54,7 @@ export default function KitchensPage() {
           className="object-cover"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent" />
+        <div className="absolute inset-0 bg-ink/70" />
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -62,11 +62,11 @@ export default function KitchensPage() {
           viewport={{ once: true }}
           className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-20 text-bone"
         >
-          <SectionEyebrow>Kitchens</SectionEyebrow>
+          <SectionEyebrow light>Kitchens</SectionEyebrow>
           <h1 className="mt-4 font-display text-5xl md:text-7xl tracking-tight max-w-3xl">
             The room your house revolves around.
           </h1>
-          <p className="mt-6 max-w-xl font-body text-lg text-stone">
+          <p className="mt-6 max-w-xl font-body text-lg text-bone/85">
             Full kitchen remodels throughout central Massachusetts — designed
             around how you actually cook, gather, and live.
           </p>
@@ -97,7 +97,7 @@ export default function KitchensPage() {
               viewport={{ once: true }}
               className="flex items-baseline gap-6 border-t border-hairline py-6 pr-8"
             >
-              <span className="font-display italic text-2xl text-brass tabular-nums">
+              <span className="font-display italic text-2xl text-brass-deep tabular-nums">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="font-body text-lg text-graphite">{item}</span>

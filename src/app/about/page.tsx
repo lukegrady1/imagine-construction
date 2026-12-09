@@ -49,10 +49,10 @@ export default function AboutPage() {
             custom={2}
           >
             <Image
-              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80"
-              alt="Beautiful home exterior showcasing quality craftsmanship"
-              width={1600}
-              height={900}
+              src="/photos/bath-led-vanity-wide.jpg"
+              alt="Bathroom remodel with LED mirror and floating vanity by Imagine Construction"
+              width={1200}
+              height={1600}
               className="h-[28rem] w-full object-cover md:h-[36rem]"
               priority
             />
@@ -202,10 +202,10 @@ export default function AboutPage() {
             custom={1}
           >
             <Image
-              src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80"
-              alt="The Imagine Construction crew on a job site"
-              width={1600}
-              height={800}
+              src="/photos/framing.jpg"
+              alt="New framing on an Imagine Construction job site"
+              width={1160}
+              height={1600}
               className="h-[24rem] w-full object-cover md:h-[32rem]"
             />
           </motion.div>

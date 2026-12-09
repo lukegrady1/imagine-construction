@@ -35,10 +35,10 @@ const suppliers = [
 ];
 
 const galleryImages = [
-  "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80",
-  "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80",
-  "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
-  "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80",
+  { src: "/photos/attic-finished.jpg", alt: "Finished attic room with hardwood floors and recessed lighting" },
+  { src: "/photos/framing.jpg", alt: "New interior framing during a remodel" },
+  { src: "/photos/hallway-after.jpg", alt: "Finished hallway with new doors, trim, and hardwood" },
+  { src: "/photos/bath-marble-after.jpg", alt: "Renovated bathroom with marble-look walk-in shower" },
 ];
 
 export default function RemodelingPage() {
@@ -47,14 +47,14 @@ export default function RemodelingPage() {
       {/* ── Hero ── */}
       <section className="relative min-h-[70vh] flex items-end">
         <Image
-          src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80"
-          alt="Interior remodel by Imagine Construction"
+          src="/photos/attic-finished.jpg"
+          alt="Finished attic room remodel by Imagine Construction"
           fill
           priority
           className="object-cover"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent" />
+        <div className="absolute inset-0 bg-ink/70" />
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -62,11 +62,11 @@ export default function RemodelingPage() {
           viewport={{ once: true }}
           className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-20 text-bone"
         >
-          <SectionEyebrow>Interior &amp; Exterior</SectionEyebrow>
+          <SectionEyebrow light>Interior &amp; Exterior</SectionEyebrow>
           <h1 className="mt-4 font-display text-5xl md:text-7xl tracking-tight max-w-3xl">
             The rest of the house, handled.
           </h1>
-          <p className="mt-6 max-w-xl font-body text-lg text-stone">
+          <p className="mt-6 max-w-xl font-body text-lg text-bone/85">
             Room additions, basements, decks, siding, windows, and everything in
             between — full-service remodeling from{" "}
             <em className="font-display italic">Imagine</em>.
@@ -98,7 +98,7 @@ export default function RemodelingPage() {
               viewport={{ once: true }}
               className="flex items-baseline gap-6 border-t border-hairline py-6 pr-8"
             >
-              <span className="font-display italic text-2xl text-brass tabular-nums">
+              <span className="font-display italic text-2xl text-brass-deep tabular-nums">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="font-body text-lg text-graphite">{item}</span>
@@ -120,11 +120,11 @@ export default function RemodelingPage() {
           <h2 className="mt-4 font-display text-4xl md:text-5xl tracking-tight">
             See the transformation.
           </h2>
-          <div className="mt-12 overflow-hidden rounded-lg">
+          <div className="mt-12 mx-auto max-w-[560px] overflow-hidden rounded-lg">
             <BeforeAfterSlider
-              beforeImage={{ src: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1200&q=80", alt: "Before remodeling", width: 1600, height: 1000 }}
-              afterImage={{ src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80", alt: "After remodeling", width: 1600, height: 1000 }}
-              aspectRatio="16/10"
+              beforeImage={{ src: "/photos/hallway-before.jpg", alt: "Gutted space down to the framing before remodeling", width: 568, height: 549 }}
+              afterImage={{ src: "/photos/hallway-after.jpg", alt: "Finished hallway with new walls, doors, and hardwood floors", width: 568, height: 549 }}
+              aspectRatio="1/1"
             />
           </div>
         </motion.div>
@@ -199,7 +199,7 @@ export default function RemodelingPage() {
         </motion.div>
 
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-          {galleryImages.map((src, i) => (
+          {galleryImages.map((img, i) => (
             <motion.div
               key={i}
               variants={fadeUp}
@@ -211,8 +211,8 @@ export default function RemodelingPage() {
               }`}
             >
               <Image
-                src={src}
-                alt={`Remodeling project ${i + 1}`}
+                src={img.src}
+                alt={img.alt}
                 fill
                 className="object-cover"
                 sizes="(min-width: 768px) 25vw, 50vw"

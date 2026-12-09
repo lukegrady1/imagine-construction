@@ -35,10 +35,10 @@ const suppliers = [
 ];
 
 const galleryImages = [
-  "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80",
-  "https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=800&q=80",
-  "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80",
-  "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80",
+  { src: "/photos/bath-led-vanity.jpg", alt: "Double floating vanity with LED mirror and cove lighting" },
+  { src: "/photos/bath-marble-shower.jpg", alt: "Marble-look walk-in shower with sliding glass door and fold-down seat" },
+  { src: "/photos/shower-tile-after.jpg", alt: "Tiled walk-in shower with corner shelves" },
+  { src: "/photos/bath-walkin-after.jpg", alt: "Gray-tile walk-in shower with grab bars and low-threshold base" },
 ];
 
 export default function BathroomsPage() {
@@ -47,14 +47,14 @@ export default function BathroomsPage() {
       {/* ── Hero ── */}
       <section className="relative min-h-[70vh] flex items-end">
         <Image
-          src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1920&q=80"
-          alt="Bathroom renovation by Imagine Construction"
+          src="/photos/bath-led-shower.jpg"
+          alt="Shower with lit niche, glass door, and rainfall heads by Imagine Construction"
           fill
           priority
           className="object-cover"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent" />
+        <div className="absolute inset-0 bg-ink/70" />
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -62,11 +62,11 @@ export default function BathroomsPage() {
           viewport={{ once: true }}
           className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-20 text-bone"
         >
-          <SectionEyebrow>Bathrooms</SectionEyebrow>
+          <SectionEyebrow light>Bathrooms</SectionEyebrow>
           <h1 className="mt-4 font-display text-5xl md:text-7xl tracking-tight max-w-3xl">
             Your morning starts here.
           </h1>
-          <p className="mt-6 max-w-xl font-body text-lg text-stone">
+          <p className="mt-6 max-w-xl font-body text-lg text-bone/85">
             Complete bathroom renovations throughout central Massachusetts —
             built for durability, comfort, and the kind of finish you feel every
             day.
@@ -98,7 +98,7 @@ export default function BathroomsPage() {
               viewport={{ once: true }}
               className="flex items-baseline gap-6 border-t border-hairline py-6 pr-8"
             >
-              <span className="font-display italic text-2xl text-brass tabular-nums">
+              <span className="font-display italic text-2xl text-brass-deep tabular-nums">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="font-body text-lg text-graphite">{item}</span>
@@ -120,11 +120,11 @@ export default function BathroomsPage() {
           <h2 className="mt-4 font-display text-4xl md:text-5xl tracking-tight">
             See the transformation.
           </h2>
-          <div className="mt-12 overflow-hidden rounded-lg">
+          <div className="mt-12 mx-auto max-w-[560px] overflow-hidden rounded-lg">
             <BeforeAfterSlider
-              beforeImage={{ src: "https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=1200&q=80", alt: "Before bathroom renovation", width: 1600, height: 1000 }}
-              afterImage={{ src: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1920&q=80", alt: "After bathroom renovation", width: 1600, height: 1000 }}
-              aspectRatio="16/10"
+              beforeImage={{ src: "/photos/bath-walkin-before.jpg", alt: "Dated bathroom with tub and shower curtain before renovation", width: 1179, height: 1560 }}
+              afterImage={{ src: "/photos/bath-walkin-after.jpg", alt: "Same bathroom after renovation with a tiled walk-in shower", width: 1151, height: 1600 }}
+              aspectRatio="3/4"
             />
           </div>
         </motion.div>
@@ -198,7 +198,7 @@ export default function BathroomsPage() {
         </motion.div>
 
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-          {galleryImages.map((src, i) => (
+          {galleryImages.map((img, i) => (
             <motion.div
               key={i}
               variants={fadeUp}
@@ -210,8 +210,8 @@ export default function BathroomsPage() {
               }`}
             >
               <Image
-                src={src}
-                alt={`Bathroom project ${i + 1}`}
+                src={img.src}
+                alt={img.alt}
                 fill
                 className="object-cover"
                 sizes="(min-width: 768px) 25vw, 50vw"

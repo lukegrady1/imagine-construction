@@ -445,7 +445,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="w-full h-14 bg-brass hover:bg-brass-deep text-paper font-body text-base tracking-wide rounded-full transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full h-14 bg-brass hover:bg-[#FFA53A] text-ink font-body font-bold text-base rounded-full transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {status === "submitting"
                     ? "Sending..."

@@ -26,6 +26,8 @@
 
 ## 2. Brand Direction
 
+> **Update (Dec 2026): visual direction changed.** The site now follows a bold, conversion-focused local-contractor layout (modeled on fencecompanyofcolumbus.com) using Imagine's own logo colors. Live tokens are in `src/app/globals.css`: navy `ink` #0E2A47 for text and dark sections, logo orange `brass` #F7941D for CTAs (navy text on orange for contrast), logo blue `sky` #29ABE2 / `sky-deep` #147AAB for accents, and Plus Jakarta Sans for all type. Pill buttons, rounded cards, no grain overlay. Where sections 2–3 below conflict with this, this note wins.
+
 The brief is "professional" — but professional is the floor, not the ceiling. The aesthetic direction is **"Quiet Craftsmanship"**: editorial, architectural, confident. This is *not* the typical contractor site (loud yellow CTAs, hard-sell stock-photo families, generic blue gradients, badge-spam). This is the site a design-conscious homeowner expects when they're spending $40K–$120K+ on a renovation, and it positions Imagine Construction above competitors who haven't bothered.
 
 It also still feels human and approachable — Imagine is a small business and that's an asset, not a liability. The site should feel like sitting at a kitchen table with a craftsman who has good taste, not a sales pitch from a national franchise.

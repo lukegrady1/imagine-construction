@@ -6,8 +6,9 @@ import Link from "next/link";
 import { Button } from "@/components/Button";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { CTABanner } from "@/components/CTABanner";
-import { StatCounter } from "@/components/StatCounter";
 import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
+import { LeadForm } from "@/components/LeadForm";
+import { PhoneLink } from "@/components/PhoneLink";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -16,244 +17,187 @@ const fadeUp = {
   transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
 };
 
-// Services data
 const services = [
   {
-    index: "01",
-    title: "Kitchens",
-    description:
-      "Custom kitchen design and installation, from layout to final cabinetry pull.",
+    title: "Kitchen Remodeling",
+    description: "Custom kitchen design and installation, from layout to the final cabinet pull.",
     href: "/services/kitchens",
-    image:
-      "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80",
+    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=900&q=80",
   },
   {
-    index: "02",
-    title: "Bathrooms",
-    description:
-      "Complete bathroom renovations — tile, fixtures, vanities, and smart layouts.",
+    title: "Bathroom Remodeling",
+    description: "Complete bathroom renovations: tile, fixtures, vanities, and smarter layouts.",
     href: "/services/bathrooms",
-    image:
-      "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80",
+    image: "/photos/bath-led-vanity.jpg",
   },
   {
-    index: "03",
     title: "Interior & Exterior",
-    description:
-      "Additions, basements, decks, siding, and everything in between.",
+    description: "Additions, basements, decks, siding, and everything in between.",
     href: "/services/remodeling",
-    image:
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80",
+    image: "/photos/attic-finished.jpg",
   },
 ];
 
-// Process steps
 const steps = [
-  { num: "01", label: "Consultation", desc: "Free in-home visit, 60–90 min" },
-  { num: "02", label: "Design", desc: "Measurements, layout, samples" },
-  { num: "03", label: "Proposal", desc: "Fixed scope, fixed price, contract" },
-  { num: "04", label: "Build", desc: "Clean site, weekly check-ins" },
-  { num: "05", label: "Walkthrough", desc: "Punch list, warranty, follow-up" },
+  {
+    title: "Free In-Home Consultation",
+    desc: "Call or fill out the form. We visit your home, listen to what you want, and take measurements, at no cost.",
+  },
+  {
+    title: "Design & Fixed-Price Plan",
+    desc: "We lay out the design, help you pick materials, and hand you a clear, fixed scope and price. No surprises.",
+  },
+  {
+    title: "Build & Final Walkthrough",
+    desc: "Our team builds with a clean site and weekly check-ins, then walks the finished space with you.",
+  },
 ];
 
-// Reviews
-const reviews = [
+const reasons = [
   {
-    quote:
-      "They treated our home like it was their own. The attention to detail in our kitchen remodel was beyond anything we expected.",
-    name: "Sarah M.",
-    town: "Worcester, MA",
-    project: "Kitchen Remodel",
+    title: "Licensed & Insured",
+    desc: "Fully licensed and insured in Massachusetts, so your home and your investment are protected.",
+    icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z",
   },
   {
-    quote:
-      "From the first consultation to the final walkthrough, the entire process was transparent and professional. We couldn't be happier.",
-    name: "David & Lisa R.",
-    town: "Leominster, MA",
-    project: "Bathroom Renovation",
+    title: "Real Craftsmanship",
+    desc: "The people who quote your job are the people who build it. Detail work is never handed off.",
+    icon: "M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z",
+  },
+  {
+    title: "Fixed, Honest Pricing",
+    desc: "One clear proposal with a fixed scope and price, so you know exactly what you're getting.",
+    icon: "M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z",
+  },
+  {
+    title: "Locally Owned & Operated",
+    desc: "A small Sterling, MA business, not a big-name franchise. You'll always talk to the owner.",
+    icon: "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6",
   },
 ];
+
+const towns = [
+  "Sterling",
+  "Worcester",
+  "Leominster",
+  "Fitchburg",
+  "Clinton",
+  "Lancaster",
+  "Princeton",
+  "Holden",
+  "West Boylston",
+  "Boylston",
+  "Shrewsbury",
+  "Westminster",
+  "Bolton",
+  "Hudson",
+  "Marlborough",
+  "Berlin",
+];
+
+const promises = ["Quick, reliable scheduling", "Transparent, fixed pricing", "Clean, respectful job sites", "Local remodelers near you"];
+
+function Check() {
+  return (
+    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+  );
+}
 
 export default function HomePage() {
   return (
     <>
-      {/* ────────────────────────────────────────────────────────────────
-          SECTION 1 — HERO
-      ──────────────────────────────────────────────────────────────── */}
-      <section className="relative min-h-screen max-h-[900px] flex">
-        {/* Left side — ink */}
-        <div className="relative z-10 w-full lg:w-[55%] bg-ink flex items-center justify-center px-6 lg:px-16 py-32">
-          <div>
-            <motion.h1
-              className="font-display text-bone text-5xl md:text-6xl lg:text-7xl xl:text-[96px] leading-[0.95]"
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                delay: 0.5,
-                duration: 1.2,
-                ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
-              }}
-            >
-              <em className="italic">Imagine</em>&nbsp; the&nbsp;change.
-              <br />
-              Experience the&nbsp;difference.
-            </motion.h1>
-
-            <motion.p
-              className="mt-6 text-stone text-lg lg:text-xl max-w-[480px] leading-relaxed"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8, duration: 0.8 }}
-            >
-              Kitchen and bathroom remodels built by a small Massachusetts team
-              that still believes in real craftsmanship.
-            </motion.p>
-
-            <motion.div
-              className="mt-10 flex flex-col sm:flex-row gap-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.0, duration: 0.8 }}
-            >
-              <Button href="/contact" variant="primary">
-                Book a Free Consultation →
-              </Button>
-              <Button
-                href="/portfolio"
-                variant="secondary"
-                className="border-bone/30 text-bone hover:bg-bone hover:text-ink"
-              >
-                See Our Work
-              </Button>
-            </motion.div>
-          </div>
-        </div>
-
-        {/* Brass vertical rule at seam */}
-        <div className="hidden lg:block absolute left-[55%] top-0 bottom-0 w-[1px] bg-brass z-20" />
-
-        {/* Right side — hero image */}
-        <div className="hidden lg:block w-[45%] relative">
+      {/* ── HERO ─────────────────────────────────────────────────────── */}
+      <section className="on-dark relative pt-24">
+        <div className="absolute inset-0 top-24 overflow-hidden">
           <Image
-            src="/hero.PNG"
-            alt="Bathroom remodel by Imagine Construction"
-            fill
-            sizes="55vw"
-            className="object-cover"
-            priority
-            unoptimized
-          />
-          <div className="absolute inset-0 bg-ink/30" />
-        </div>
-
-        {/* Mobile background image */}
-        <div className="lg:hidden absolute inset-0 -z-0">
-          <Image
-            src="/hero.PNG"
-            alt="Bathroom remodel by Imagine Construction"
+            src="/photos/bath-led-shower.jpg"
+            alt=""
             fill
             sizes="100vw"
-            className="object-cover opacity-20"
+            className="object-cover object-[50%_35%]"
             priority
-            unoptimized
           />
+          <div className="absolute inset-0 bg-ink/75" />
         </div>
 
-        {/* Scroll cue */}
-        <motion.div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center"
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-        >
-          <div className="w-[1px] h-10 bg-bone/40" />
-          <span className="text-bone/40 text-xs mt-1">↓</span>
-        </motion.div>
-      </section>
-
-      {/* ────────────────────────────────────────────────────────────────
-          SECTION 2 — POSITIONING STATEMENT
-      ──────────────────────────────────────────────────────────────── */}
-      <section className="py-section-y-sm lg:py-section-y bg-bone">
-        <div className="mx-auto max-w-[1200px] px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-            <motion.div className="lg:col-span-5" {...fadeUp}>
-              <SectionEyebrow>Our Promise</SectionEyebrow>
-              <h2 className="mt-6 font-display text-3xl md:text-4xl lg:text-[56px] leading-[1.05] text-ink">
-                <em className="italic">Real</em> craftsmanship.
-                <br />
-                Real value.
-                <br />
-                A remodel that&nbsp;lasts.
-              </h2>
-            </motion.div>
-
-            <motion.div
-              className="lg:col-span-6 lg:col-start-7 flex flex-col justify-center"
-              {...fadeUp}
-              transition={{ ...fadeUp.transition, delay: 0.15 }}
-            >
-              <p className="text-lg lg:text-xl text-graphite leading-relaxed">
-                You deserve a team that cares about your project as much as you
-                do. We&apos;re not a big-name franchise. We&apos;re a small
-                Massachusetts business built on quality, integrity, and the kind
-                of attention to detail you can only get from people who do the
-                work themselves.
-              </p>
-              <div className="mt-8">
-                <Button href="/about" variant="link">
-                  Read our story →
-                </Button>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* ────────────────────────────────────────────────────────────────
-          SECTION 3 — SERVICES GRID
-      ──────────────────────────────────────────────────────────────── */}
-      <section className="py-section-y-sm lg:py-section-y bg-bone">
-        <div className="mx-auto max-w-[1200px] px-6 lg:px-12">
-          <motion.div {...fadeUp}>
-            <SectionEyebrow>What We Build</SectionEyebrow>
-            <h2 className="mt-6 font-display text-3xl md:text-4xl lg:text-[56px] leading-[1.05] text-ink max-w-2xl">
-              Kitchens, baths, and the rooms in&nbsp;between.
-            </h2>
+        <div className="relative mx-auto max-w-[1320px] px-6 lg:px-10 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="inline-flex items-center gap-2 rounded-full bg-paper/10 px-4 py-2 text-sm font-semibold text-paper backdrop-blur-sm">
+              <span className="text-brass">
+                <Check />
+              </span>
+              MA-Licensed &amp; Insured &middot; Free In-Home Consultations
+            </div>
+            <h1 className="mt-6 font-display text-paper text-[40px] sm:text-5xl md:text-6xl lg:text-[64px] leading-[1.06]">
+              #1 Trusted <em>Kitchen &amp; Bath</em> Remodelers in Central MA
+            </h1>
+            <p className="mt-6 text-lg lg:text-xl text-paper/90 leading-relaxed max-w-xl">
+              Imagine Construction delivers full kitchen, bathroom, and home remodels across Massachusetts, built by a
+              small local team that focuses on quality materials, careful planning, and real craftsmanship.
+            </p>
+            <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-5">
+              <Button href="#estimate" variant="primary">
+                Get a Free Consultation
+              </Button>
+              <PhoneLink className="inline-flex items-center gap-2 text-lg font-bold text-paper hover:text-brass transition-colors">
+                or call (978) 660-3629
+              </PhoneLink>
+            </div>
           </motion.div>
 
-          <div className="mt-12 lg:mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {services.map((service, i) => (
-              <motion.div
-                key={service.href}
-                {...fadeUp}
-                transition={{ ...fadeUp.transition, delay: i * 0.1 }}
-              >
-                <Link
-                  href={service.href}
-                  className="group block border border-hairline hover:border-ink transition-colors duration-300 rounded-[2px] overflow-hidden"
-                >
-                  <div className="aspect-[16/10] relative overflow-hidden">
+          <motion.div
+            id="estimate"
+            className="scroll-mt-32"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <LeadForm />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── SERVICES ─────────────────────────────────────────────────── */}
+      <section className="bg-bone py-20 lg:py-28">
+        <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
+          <motion.div className="text-center max-w-3xl mx-auto" {...fadeUp}>
+            <SectionEyebrow center>Our Services</SectionEyebrow>
+            <h2 className="mt-4 font-display text-4xl md:text-5xl text-ink leading-[1.1]">
+              One Team for Your Whole Remodel
+            </h2>
+            <p className="mt-5 text-lg text-graphite leading-relaxed">
+              From a single bathroom refresh to a full kitchen rebuild, we handle design, permits, and construction under
+              one roof.
+            </p>
+          </motion.div>
+
+          <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+            {services.map((s, i) => (
+              <motion.div key={s.href} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.1 }}>
+                <Link href={s.href} className="group block">
+                  <div className="relative aspect-[5/3] overflow-hidden rounded-2xl">
                     <Image
-                      src={service.image}
-                      alt={`${service.title} remodeling by Imagine Construction`}
+                      src={s.image}
+                      alt={`${s.title} by Imagine Construction`}
                       fill
-                      className="object-cover transition-transform duration-600 group-hover:scale-[1.03]"
+                      sizes="(min-width: 768px) 33vw, 100vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
-                  <div className="p-6 lg:p-8 bg-bone">
-                    <div className="eyebrow text-stone">
-                      {service.index} — {service.title}
-                    </div>
-                    <p className="mt-3 text-graphite text-sm leading-relaxed">
-                      {service.description}
-                    </p>
-                    <div className="mt-4 text-sm text-brass font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
-                      Explore {service.title.toLowerCase()}
-                      <span className="transition-transform duration-200 group-hover:translate-x-1">
-                        →
-                      </span>
-                    </div>
-                  </div>
+                  <h3 className="mt-6 font-display text-2xl text-ink group-hover:text-sky-deep transition-colors">
+                    {s.title}
+                  </h3>
+                  <p className="mt-3 text-graphite leading-relaxed font-medium">{s.description}</p>
+                  <span className="mt-4 inline-flex items-center gap-1 font-bold text-brass-deep">
+                    Learn more
+                    <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
+                  </span>
                 </Link>
               </motion.div>
             ))}
@@ -261,203 +205,170 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ────────────────────────────────────────────────────────────────
-          SECTION 4 — FEATURED BEFORE & AFTER
-      ──────────────────────────────────────────────────────────────── */}
-      <section className="py-section-y-sm lg:py-20 bg-ink">
-        <div className="mx-auto max-w-[1200px] px-6 lg:px-12">
-          <motion.div {...fadeUp}>
-            <SectionEyebrow light>The Difference</SectionEyebrow>
-            <h2 className="mt-6 font-display text-bone text-3xl md:text-4xl lg:text-6xl leading-tight">
-              Drag the <em className="italic">line.</em>
-            </h2>
-            <p className="mt-4 text-stone text-lg max-w-xl">
-              Hover or drag the divider to compare. Each is a real project we
-              built.
+      {/* ── 3-STEP PROCESS ───────────────────────────────────────────── */}
+      <section className="on-dark bg-ink py-20 lg:py-28">
+        <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
+          <motion.h2 className="text-center font-display text-4xl md:text-5xl text-paper" {...fadeUp}>
+            Our 3-Step Process
+          </motion.h2>
+          <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {steps.map((step, i) => (
+              <motion.div
+                key={step.title}
+                className="rounded-3xl bg-paper px-8 py-12 text-center"
+                {...fadeUp}
+                transition={{ ...fadeUp.transition, delay: i * 0.1 }}
+              >
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-sky text-ink font-display text-3xl">
+                  {i + 1}
+                </div>
+                <h3 className="mt-8 font-display text-2xl text-ink">{step.title}</h3>
+                <p className="mt-4 text-graphite leading-relaxed">{step.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+          <motion.div className="mt-12 text-center" {...fadeUp}>
+            <Button href="/process" variant="link" className="!text-sky font-bold">
+              See our full process &rarr;
+            </Button>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── WHY CHOOSE US ────────────────────────────────────────────── */}
+      <section className="bg-bone py-20 lg:py-28">
+        <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
+          <motion.div className="text-center max-w-3xl mx-auto" {...fadeUp}>
+            <h2 className="font-display text-4xl md:text-5xl text-ink">Why Choose Us?</h2>
+            <p className="mt-6 text-lg text-graphite leading-relaxed">
+              We&apos;re a small Massachusetts remodeling company specializing in{" "}
+              <strong className="text-ink">kitchens, bathrooms, and whole-home renovations</strong>. You get the
+              attention to detail you can only get from people who do the work themselves.
             </p>
           </motion.div>
 
-          <motion.div
-            className="mt-10"
-            {...fadeUp}
-            transition={{ ...fadeUp.transition, delay: 0.2 }}
-          >
-            <BeforeAfterSlider
-              beforeImage={{
-                src: "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1600&q=80",
-                alt: "Kitchen before renovation",
-                width: 1600,
-                height: 1000,
-              }}
-              afterImage={{
-                src: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1600&q=80",
-                alt: "Kitchen after renovation by Imagine Construction",
-                width: 1600,
-                height: 1000,
-              }}
-              aspectRatio="16/10"
-              caption="Sterling Kitchen Remodel · Sterling, MA · 2024"
-              priority
-            />
-          </motion.div>
-
-          <motion.div
-            className="mt-8"
-            {...fadeUp}
-            transition={{ ...fadeUp.transition, delay: 0.3 }}
-          >
-            <Button href="/portfolio" variant="link" className="text-brass">
-              See the full portfolio →
-            </Button>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ────────────────────────────────────────────────────────────────
-          SECTION 5 — PROCESS TEASER
-      ──────────────────────────────────────────────────────────────── */}
-      <section className="py-section-y-sm lg:py-section-y bg-bone">
-        <div className="mx-auto max-w-[1200px] px-6 lg:px-12">
-          <motion.div {...fadeUp}>
-            <SectionEyebrow>How It Works</SectionEyebrow>
-            <h2 className="mt-6 font-display text-3xl md:text-4xl lg:text-[56px] leading-[1.05] text-ink max-w-3xl">
-              Five steps from kitchen-table sketch to final&nbsp;walk-through.
-            </h2>
-          </motion.div>
-
-          <motion.div
-            className="mt-12 lg:mt-16"
-            {...fadeUp}
-            transition={{ ...fadeUp.transition, delay: 0.15 }}
-          >
-            {/* Desktop horizontal stepper */}
-            <div className="hidden lg:flex items-start justify-between relative">
-              {/* Connecting hairline */}
-              <div className="absolute top-6 left-[10%] right-[10%] h-[1px] bg-hairline" />
-
-              {steps.map((step) => (
-                <div
-                  key={step.num}
-                  className="relative text-center flex-1 group"
-                >
-                  {/* Brass dot */}
-                  <div className="relative z-10 mx-auto w-12 h-12 rounded-full border border-hairline bg-bone flex items-center justify-center group-hover:border-brass transition-colors">
-                    <span className="font-display text-lg text-brass">
-                      {step.num}
-                    </span>
-                  </div>
-                  <div className="mt-4 font-display text-xl text-ink">
-                    {step.label}
-                  </div>
-                  <div className="mt-2 text-sm text-stone max-w-[160px] mx-auto">
-                    {step.desc}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Mobile vertical stepper */}
-            <div className="lg:hidden space-y-8">
-              {steps.map((step) => (
-                <div key={step.num} className="flex items-start gap-4">
-                  <div className="w-12 h-12 shrink-0 rounded-full border border-hairline bg-bone flex items-center justify-center">
-                    <span className="font-display text-lg text-brass">
-                      {step.num}
-                    </span>
-                  </div>
-                  <div>
-                    <div className="font-display text-xl text-ink">
-                      {step.label}
-                    </div>
-                    <div className="mt-1 text-sm text-stone">{step.desc}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div
-            className="mt-12 text-center lg:text-left"
-            {...fadeUp}
-            transition={{ ...fadeUp.transition, delay: 0.25 }}
-          >
-            <Button href="/process" variant="link">
-              See our full process →
-            </Button>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ────────────────────────────────────────────────────────────────
-          SECTION 6 — STATS STRIP
-      ──────────────────────────────────────────────────────────────── */}
-      <section className="py-16 lg:py-20 bg-bone border-y border-hairline">
-        <div className="mx-auto max-w-[1200px] px-6 lg:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            <StatCounter
-              target={15}
-              suffix="+"
-              label="Years remodeling"
-              sublabel="Massachusetts homes"
-            />
-            <StatCounter
-              target={200}
-              suffix="+"
-              label="Projects completed"
-              sublabel="in central MA"
-            />
-            <StatCounter
-              target={100}
-              suffix="%"
-              label="MA-licensed & insured"
-              sublabel="small-business team"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ────────────────────────────────────────────────────────────────
-          SECTION 7 — REVIEWS
-      ──────────────────────────────────────────────────────────────── */}
-      <section className="py-section-y-sm lg:py-section-y bg-paper">
-        <div className="mx-auto max-w-[1200px] px-6 lg:px-12">
-          <motion.div {...fadeUp}>
-            <SectionEyebrow>What Clients Say</SectionEyebrow>
-          </motion.div>
-
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
-            {reviews.map((review, i) => (
-              <motion.blockquote
-                key={i}
-                className="relative"
+          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {reasons.map((r, i) => (
+              <motion.div
+                key={r.title}
+                className="rounded-3xl bg-paper px-7 py-12 text-center shadow-[0_10px_40px_-24px_rgba(14,42,71,0.35)]"
                 {...fadeUp}
-                transition={{ ...fadeUp.transition, delay: i * 0.15 }}
+                transition={{ ...fadeUp.transition, delay: i * 0.08 }}
               >
-                <p className="font-display italic text-xl lg:text-2xl text-ink leading-relaxed">
-                  &ldquo;{review.quote}&rdquo;
-                </p>
-                <footer className="mt-6 text-sm text-stone">
-                  <span className="text-graphite font-medium">
-                    {review.name}
-                  </span>
-                  {" · "}
-                  {review.town} · {review.project}
-                </footer>
-              </motion.blockquote>
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brass text-ink">
+                  <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d={r.icon} />
+                  </svg>
+                </div>
+                <h3 className="mt-7 font-display text-2xl text-ink leading-tight">{r.title}</h3>
+                <p className="mt-4 text-graphite leading-relaxed">{r.desc}</p>
+              </motion.div>
             ))}
           </div>
+        </div>
+      </section>
 
-          <motion.div className="mt-10" {...fadeUp}>
-            <Button href="#" variant="link">
-              Read all reviews on Google →
+      {/* ── BEFORE / AFTER ───────────────────────────────────────────── */}
+      <section className="bg-paper py-20 lg:py-28">
+        <div className="mx-auto max-w-[1100px] px-6 lg:px-10">
+          <motion.div className="text-center max-w-3xl mx-auto" {...fadeUp}>
+            <SectionEyebrow center>See the Difference</SectionEyebrow>
+            <h2 className="mt-4 font-display text-4xl md:text-5xl text-ink leading-[1.1]">Before &amp; After</h2>
+            <p className="mt-5 text-lg text-graphite">Drag the divider to compare. Every project is one we built.</p>
+          </motion.div>
+          <motion.div className="mt-12 mx-auto max-w-[480px]" {...fadeUp}>
+            <BeforeAfterSlider
+              beforeImage={{
+                src: "/photos/bath-led-before.jpg",
+                alt: "Dated bathroom with shower curtain and old vanity before renovation",
+                width: 1178,
+                height: 1338,
+              }}
+              afterImage={{
+                src: "/photos/bath-led-vanity.jpg",
+                alt: "Renovated bathroom with LED mirror, double floating vanity, and cove lighting by Imagine Construction",
+                width: 1200,
+                height: 1600,
+              }}
+              aspectRatio="3/4"
+              caption="Full bathroom remodel by Imagine Construction"
+            />
+          </motion.div>
+          <div className="mt-10 text-center">
+            <Button href="/portfolio" variant="secondary">
+              View Our Portfolio
             </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* ── AREAS WE SERVE ───────────────────────────────────────────── */}
+      <section className="on-dark bg-ink py-20 lg:py-24">
+        <div className="mx-auto max-w-[1320px] px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <motion.div {...fadeUp}>
+            <h2 className="font-display text-4xl md:text-5xl text-paper text-center lg:text-left">Areas We Serve</h2>
+            <p className="mt-5 text-lg text-paper/80 text-center lg:text-left">
+              Based in Sterling, we remodel homes throughout Central Massachusetts and most of the state.
+            </p>
+            <ul className="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-5">
+              {towns.map((t) => (
+                <li key={t} className="flex items-center gap-3 text-lg font-bold text-paper">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brass text-ink">
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.4}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <circle cx="12" cy="11" r="2.5" />
+                    </svg>
+                  </span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+          <motion.div className="overflow-hidden rounded-3xl border-4 border-paper/10" {...fadeUp}>
+            <iframe
+              title="Imagine Construction service area map"
+              src="https://maps.google.com/maps?q=Sterling,%20MA&z=9&output=embed"
+              className="block h-[420px] lg:h-[480px] w-full"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </motion.div>
         </div>
       </section>
 
-      {/* ────────────────────────────────────────────────────────────────
-          SECTION 8 — FINAL CTA BANNER
-      ──────────────────────────────────────────────────────────────── */}
+      {/* ── PREMIUM REMODELING + FORM ────────────────────────────────── */}
+      <section className="bg-bone py-20 lg:py-28">
+        <div className="mx-auto max-w-[1320px] px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <motion.div {...fadeUp}>
+            <h2 className="font-display text-4xl md:text-5xl lg:text-[56px] text-ink leading-[1.06]">
+              Premium Kitchen &amp; Bathroom Remodeling in Massachusetts
+            </h2>
+            <p className="mt-6 text-lg text-graphite leading-relaxed">
+              You deserve a team that cares about your project as much as you do. We&apos;re not a big-name franchise;
+              we&apos;re a small business built on quality, integrity, and doing the work ourselves.
+            </p>
+            <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {promises.map((p) => (
+                <li key={p} className="flex items-center gap-3 font-bold text-ink">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-soft text-sky-deep">
+                    <Check />
+                  </span>
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-10">
+              <Button href="tel:9786603629" variant="primary">
+                Call Us (978) 660-3629
+              </Button>
+            </div>
+          </motion.div>
+          <motion.div {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.1 }}>
+            <LeadForm title="Get your free in-home consultation" />
+          </motion.div>
+        </div>
+      </section>
+
       <CTABanner />
     </>
   );

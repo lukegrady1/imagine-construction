@@ -47,34 +47,35 @@ export function Header() {
     return pathname.startsWith(href);
   };
 
-  const isHome = pathname === "/";
-  const solid = scrolled || !isHome;
+  const PhoneIcon = (
+    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+    </svg>
+  );
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          solid
-            ? "bg-bone/95 backdrop-blur-sm shadow-[0_1px_0_0_var(--color-hairline)]"
-            : "bg-transparent"
+        className={`fixed top-0 left-0 right-0 z-40 bg-paper transition-shadow duration-300 ${
+          scrolled ? "shadow-[0_8px_30px_-12px_rgba(14,42,71,0.25)]" : "shadow-[0_1px_0_0_var(--color-hairline)]"
         }`}
       >
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-12 flex items-center justify-between h-24">
+        <div className="mx-auto max-w-[1320px] px-6 lg:px-10 flex items-center justify-between h-24">
           {/* Logo */}
           <Link href="/" className="shrink-0">
             <Image
               src="/logo.PNG"
               alt="Imagine Construction"
-              width={360}
-              height={120}
-              className="h-20 w-auto transition-all duration-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]"
+              width={2048}
+              height={1112}
+              className="h-14 lg:h-16 w-auto"
               priority
               unoptimized
             />
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-7 xl:gap-9">
             {navItems.map((item) => (
               <div
                 key={item.href}
@@ -84,18 +85,15 @@ export function Header() {
               >
                 <Link
                   href={item.href}
-                  className={`text-base font-medium transition-colors relative py-2 ${
-                    solid ? "text-ink hover:text-brass" : "text-bone/90 hover:text-bone"
-                  } ${isActive(item.href) ? "" : ""}`}
+                  className={`text-[17px] font-semibold transition-colors py-2 ${
+                    isActive(item.href) ? "text-sky-deep" : "text-ink hover:text-sky-deep"
+                  }`}
                 >
                   {item.label}
                   {item.children && (
-                    <svg className="inline ml-1 w-3 h-3" fill="none" viewBox="0 0 12 12" stroke="currentColor" strokeWidth={2}>
-                      <path d="M3 5l3 3 3-3" />
+                    <svg className="inline ml-1 w-2.5 h-2.5" fill="currentColor" viewBox="0 0 10 10">
+                      <path d="M1 3h8L5 8z" />
                     </svg>
-                  )}
-                  {isActive(item.href) && (
-                    <span className="absolute -bottom-1 left-0 right-0 h-[1px] bg-brass" />
                   )}
                 </Link>
 
@@ -110,23 +108,19 @@ export function Header() {
                         transition={{ duration: 0.2 }}
                         className="absolute top-full left-1/2 -translate-x-1/2 pt-4"
                       >
-                        <div className="bg-bone border border-hairline rounded-[2px] shadow-lg p-6 w-[400px]">
-                          <div className="space-y-4">
-                            {item.children.map((child) => (
-                              <Link
-                                key={child.href}
-                                href={child.href}
-                                className="block group"
-                              >
-                                <div className="font-medium text-ink group-hover:text-brass transition-colors">
-                                  {child.label}
-                                </div>
-                                <div className="text-sm text-stone mt-0.5">
-                                  {child.description}
-                                </div>
-                              </Link>
-                            ))}
-                          </div>
+                        <div className="bg-paper border border-hairline rounded-2xl shadow-[0_20px_50px_-20px_rgba(14,42,71,0.35)] p-3 w-[340px]">
+                          {item.children.map((child) => (
+                            <Link
+                              key={child.href}
+                              href={child.href}
+                              className="block rounded-xl px-4 py-3 group hover:bg-sky-soft transition-colors"
+                            >
+                              <div className="font-bold text-ink group-hover:text-sky-deep transition-colors">
+                                {child.label}
+                              </div>
+                              <div className="text-sm text-stone mt-0.5">{child.description}</div>
+                            </Link>
+                          ))}
                         </div>
                       </motion.div>
                     )}
@@ -138,33 +132,33 @@ export function Header() {
 
           {/* Desktop right side */}
           <div className="hidden lg:flex items-center gap-6">
-            <PhoneLink className={`text-sm font-medium flex items-center gap-1.5 transition-colors ${
-              solid ? "text-graphite hover:text-ink" : "text-bone/80 hover:text-bone"
-            }`}>
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-              </svg>
-              (978) 660-3629
+            <PhoneLink className="hidden xl:flex items-center gap-3 text-ink hover:text-sky-deep transition-colors">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-paper">
+                {PhoneIcon}
+              </span>
+              <span className="text-xl font-bold tracking-tight">(978) 660-3629</span>
             </PhoneLink>
-            <Button href="/contact" variant="primary" className="!h-10 !px-5 !text-sm">
-              Book Consultation →
+            <Button href="/contact" variant="primary" className="!h-12 !px-7">
+              Free Consultation
             </Button>
           </div>
 
-          {/* Mobile hamburger */}
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className={`lg:hidden p-2 ${solid ? "text-ink" : "text-bone"}`}
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              {mobileOpen ? (
-                <path d="M6 6l12 12M6 18L18 6" />
-              ) : (
-                <path d="M4 8h16M4 16h16" />
-              )}
-            </svg>
-          </button>
+          {/* Mobile: call + hamburger */}
+          <div className="lg:hidden flex items-center gap-2">
+            <PhoneLink className="flex h-11 w-11 items-center justify-center rounded-full bg-brass text-ink">
+              {PhoneIcon}
+              <span className="sr-only">Call (978) 660-3629</span>
+            </PhoneLink>
+            <button
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="p-2 text-ink"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            >
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                {mobileOpen ? <path d="M6 6l12 12M6 18L18 6" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+              </svg>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -176,7 +170,7 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-30 bg-bone flex flex-col pt-24 px-6 pb-8"
+            className="fixed inset-0 z-30 bg-paper flex flex-col pt-28 px-6 pb-8 overflow-y-auto"
           >
             <nav className="flex flex-col gap-2 flex-1">
               {navItems.map((item, i) => (
@@ -189,7 +183,7 @@ export function Header() {
                   <Link
                     href={item.href}
                     className={`block font-display text-3xl py-2 ${
-                      isActive(item.href) ? "text-brass" : "text-ink"
+                      isActive(item.href) ? "text-sky-deep" : "text-ink"
                     }`}
                     onClick={() => setMobileOpen(false)}
                   >
@@ -214,7 +208,7 @@ export function Header() {
             </nav>
 
             <div className="space-y-4">
-              <PhoneLink className="block font-display text-2xl text-ink">
+              <PhoneLink className="block text-center font-display text-2xl text-ink">
                 (978) 660-3629
               </PhoneLink>
               <Button href="/contact" variant="primary" fullWidth>

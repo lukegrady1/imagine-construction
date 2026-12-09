@@ -156,7 +156,7 @@ export function BeforeAfterSlider({
           className="absolute top-4 left-4 z-10"
           style={{ opacity: beforeLabelOpacity }}
         >
-          <span className="eyebrow text-bone bg-ink/60 px-2 py-1 rounded-[2px]">
+          <span className="eyebrow text-bone bg-ink/60 px-2 py-1 rounded-full">
             Before
           </span>
         </motion.div>
@@ -166,7 +166,7 @@ export function BeforeAfterSlider({
           className="absolute top-4 right-4 z-10"
           style={{ opacity: afterLabelOpacity }}
         >
-          <span className="eyebrow text-bone bg-ink/60 px-2 py-1 rounded-[2px]">
+          <span className="eyebrow text-bone bg-ink/60 px-2 py-1 rounded-full">
             After
           </span>
         </motion.div>
